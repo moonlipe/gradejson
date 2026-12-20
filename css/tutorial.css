@@ -1,78 +1,59 @@
-     .tutorial-block-overlay {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100vw;
-        height: 100vh;
-        background: transparent;
-        z-index: 100000;
-        pointer-events: auto;
-    }
-/* Overlay escurecendo a tela */
-.tutorial-dark-overlay {
-    display: none;
+.tutorial-block-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(15, 23, 42, 0.25);
+    z-index: 100000;
+    pointer-events: auto;
 }
 
-@keyframes tutorialFadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-
-
-/* Círculo de destaque */
-.tutorial-highlight {
-    display: none;
-}
-
-/* Toast explicativo */
 .tutorial-toast {
-    position: absolute;
-    min-width: 220px;
+    position: fixed;
+    min-width: 240px;
     max-width: 340px;
-    background: #fff;
-    color: #1a2639;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-primary);
     border-radius: 12px;
-    box-shadow: 0 4px 24px rgba(0,0,0,0.12);
-    padding: 1.2rem 1.6rem;
-    font-size: 1rem;
+    box-shadow: var(--shadow-lg);
+    padding: 1rem 1.25rem;
+    font-size: 0.9rem;
     font-family: 'Inter', sans-serif;
+    line-height: 1.45;
     z-index: 100001;
     pointer-events: auto;
-    opacity: 0;
-    transform: translateY(24px) scale(0.98);
-    transition: opacity 0.4s, transform 0.4s;
-    animation: tutorialToastIn 0.5s forwards;
+    animation: tutorialToastIn 0.25s ease-out forwards;
 }
 
-.tutorial-highlight-area {
-    display: none;
+.tutorial-toast small {
+    display: block;
+    margin-top: 0.45rem;
+    color: var(--text-muted);
+    font-size: 0.78rem;
 }
-
 
 @keyframes tutorialToastIn {
-    from { opacity: 0; transform: translateY(24px) scale(0.98); }
+    from { opacity: 0; transform: translateY(10px) scale(0.98); }
     to { opacity: 1; transform: translateY(0) scale(1); }
 }
-
 
 .tutorial-toast-arrow {
     position: absolute;
     width: 0;
     height: 0;
-    border-left: 12px solid transparent;
-    border-right: 12px solid transparent;
-    border-bottom: 16px solid #fff;
-    top: -16px;
-    left: 32px;
-}
-.tutorial-toast-arrow-down {
-    border-bottom: none;
-    border-top: 16px solid #fff;
-    top: auto;
-    bottom: -16px;
-    left: 32px;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-bottom: 12px solid var(--bg-secondary);
+    top: -12px;
+    left: 24px;
 }
 
-.tutorial-block {
-    pointer-events: auto;
+.tutorial-toast-arrow-down {
+    border-bottom: none;
+    border-top: 12px solid var(--bg-secondary);
+    top: auto;
+    bottom: -12px;
+    left: 24px;
 }

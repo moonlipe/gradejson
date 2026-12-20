@@ -52,34 +52,49 @@
                         <button class="btn btn-small" id="validateEditorBtn">✅ Validar</button>
                     </div>
                 </div>
-                <textarea id="jsonEditorTextarea" placeholder='Cole seu JSON aqui (array de objetos ou objeto único)'>[
+                <div class="editor-code-wrap">
+                    <pre class="editor-highlight" id="jsonEditorHighlight" aria-hidden="true"></pre>
+                    <textarea id="jsonEditorTextarea" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder='Cole seu JSON aqui (array de objetos ou objeto único)'>[
     {
         "nome": "Exemplo",
         "idade": 30,
         "ativo": true
     }
 ]</textarea>
+                </div>
                 <div id="editorValidationMessage" class="validation-message"></div>
             </div>
             <!-- vertical splitter between editor and grid -->
             <div class="splitter vertical" aria-hidden="true"></div>
 
-            <!-- Coluna direita: Grid -->
+            <!-- Coluna direita: JSON Tree-Grid -->
             <div class="grid-panel">
-                <!-- grid principal (sheet) -->
-                <div class="sheet-wrapper" id="sheetWrapper">
-                    <div class="sheet-grid" id="sheetGrid">
-                        <!-- cabeçalho gerado via js, linhas dinâmicas -->
+                <div class="panel-header grid-panel-header">
+                    <h3>🧩 Visualização em Grade</h3>
+                    <div class="panel-actions grid-actions">
+                        <input type="search" id="gridSearchInput" class="grid-search" placeholder="Filtrar chave ou valor..." aria-label="Filtrar chave ou valor">
+                        <button class="btn btn-small" id="expandAllBtn" title="Expandir todos os nós">⊞ Expandir</button>
+                        <button class="btn btn-small" id="collapseAllBtn" title="Recolher todos os nós">⊟ Recolher</button>
+                        <button class="btn btn-small" id="addRootItemBtn" title="Adicionar item">➕ Item</button>
+                        <button class="btn btn-small" id="copyJsonBtn" title="Copiar JSON">📋 Copiar</button>
                     </div>
                 </div>
-                <!-- controls above grid -->
-                <div class="sheet-controls">
-                    <button class="btn btn-small" id="autoResizeBtn">📏 Ajustar Colunas</button>
-                    <button class="btn btn-small" id="copyJsonBtn">📋 Copiar JSON</button>
+                <div class="sheet-wrapper" id="sheetWrapper">
+                    <div class="tree-grid-header" role="row">
+                        <div class="tg-head-cell tg-col-key">Chave / Estrutura</div>
+                        <div class="tg-head-cell tg-col-val">Valor</div>
+                        <div class="tg-head-cell tg-col-type">Tipo</div>
+                        <div class="tg-head-cell tg-col-actions">Ações</div>
+                    </div>
+                    <div class="sheet-grid tree-grid" id="sheetGrid" role="treegrid" aria-label="Grade JSON">
+                        <!-- linhas geradas via js -->
+                    </div>
                 </div>
             </div>
         </div>
     </div>
+
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
     <script src="js/utils/jsonParser.js"></script>
     <script src="js/app.js"></script>
